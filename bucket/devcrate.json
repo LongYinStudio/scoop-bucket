@@ -1,0 +1,29 @@
+{
+    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+    "version": "0.8.0",
+    "description": "Modern Developer Toolbox built with Tauri 2 and Vue 3",
+    "homepage": "https://github.com/LongYinStudio/DevCrate",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/LongYinStudio/DevCrate/releases/download/v0.8.0/devcrate_0.8.0_x64-setup.exe#/dl.7z",
+            "hash": "fd7571630628a430077e13cf2a638c3cd1772aece3f49a6987e863d90c94d170"
+        }
+    },
+    "pre_install": "Remove-Item (Join-Path $dir '$PLUGINSDIR'), (Join-Path $dir 'uninstall.exe') -Recurse -Force -ErrorAction SilentlyContinue",
+    "bin": "devcrate.exe",
+    "shortcuts": [
+        [
+            "devcrate.exe",
+            "DevCrate"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/LongYinStudio/DevCrate/releases/download/v$version/devcrate_$version_x64-setup.exe#/dl.7z"
+            }
+        }
+    }
+}
